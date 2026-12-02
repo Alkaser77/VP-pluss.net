@@ -6,6 +6,10 @@ import urllib.parse
 
 app = Flask(__name__)
 
+@app.route('/icons/<path:filename>')
+def icons(filename):
+    return send_from_directory('icons', filename)
+
 @app.errorhandler(Exception)
 def _handle_all_errors(e):
     from werkzeug.exceptions import HTTPException
@@ -166,7 +170,8 @@ HOME_HTML = """<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf
 /* ===== الكروت ===== */
 .stack{position:relative;width:100%;max-width:380px;height:430px;margin:0 auto}
 .card{position:absolute;inset:0;border-radius:24px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:grab;touch-action:none;user-select:none;will-change:transform;box-shadow:0 20px 40px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.15);color:#fff}
-.app-icon{width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,0.95);display:flex;align-items:center;justify-content:center;font-size:34px}
+.app-icon{width:74px;height:74px;border-radius:20px;overflow:hidden;background:#fff;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.app-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .app-name{font-size:24px;font-weight:900;margin:10px 0 2px}
 .app-cat{color:rgba(255,255,255,0.75);font-size:12px}
 .stars{color:#FFC107;font-size:17px;margin:5px 0}
@@ -183,13 +188,13 @@ HOME_HTML = """<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf
 .counter{text-align:center;font-size:12px;color:#888;margin-bottom:5px}
 </style></head><body class="bg-[#050507] text-white min-h-screen"><div class="fixed inset-0 -z-10"><div class="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px]"></div><div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-500/15 rounded-full blur-[120px]"></div></div><div class="max-w-6xl mx-auto p-4 flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center text-black font-black">P</div><span class="font-black">PREMIUM GATE</span></div><div class="text-xs text-gray-500">0x2d44...8400 • SECURE</div></div><div class="max-w-6xl mx-auto px-4 mt-10 grid lg:grid-cols-2 gap-8 items-center"><div><div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs text-emerald-300 mb-4"><span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span> النظام شغال - دخول فوري</div>
 
-<!-- ===== الكروت بدل العنوان القديم ===== -->
+<!-- ===== الكروت بالأيقونات الأصلية ===== -->
 <div class="stack" id="stack">
-<div class="card c1"><div class="app-icon">🛡️</div><div class="app-name">NPV TUNNEL</div><div class="app-cat">VPN • الأقوى والأسرع</div><div class="stars">★★★★★</div><div class="ad-text">🔥 رقم 1 في ليبيا<br>انترنت مجاني بسرعة خيالية، وثبات ما يفصلش</div><div class="features">✅ يدعم V2Ray و SSH<br>✅ يشتغل على كل الشبكات<br>✅ سيرفرات سريعة ومحدثة</div><a class="download-btn" href="رابط-NPV-هنا">تحميل NPV TUNNEL 👉</a></div>
-<div class="card c2"><div class="app-icon">🔧</div><div class="app-name">SSH CUSTOM</div><div class="app-cat">SSH • سهل وخفيف</div><div class="stars">★★★★★</div><div class="ad-text">⚡ برنامج خفيف وساهل<br>ركب الكونفيج واضغط اتصال، وتم!</div><div class="features">✅ واجهة سهلة للمبتدئين<br>✅ يدعم كونفيجات SSH<br>✅ يشتغل بدون روت</div><a class="download-btn" href="رابط-SSH-CUSTOM-هنا">تحميل SSH CUSTOM 👉</a></div>
-<div class="card c3"><div class="app-icon">🌐</div><div class="app-name">NETMOD</div><div class="app-cat">NetMod • متعدد البروتوكولات</div><div class="stars">★★★★☆</div><div class="ad-text">🌐 برنامج المحترفين<br>يدعم كل البروتوكولات في مكان واحد</div><div class="features">✅ SSH - V2Ray - Payload<br>✅ تخصيص كامل للاتصال<br>✅ الأفضل للسوشيال واليوتيوب</div><a class="download-btn" href="رابط-NETMOD-هنا">تحميل NETMOD 👉</a></div>
-<div class="card c4"><div class="app-icon">📡</div><div class="app-name">HTTP CUSTOM</div><div class="app-cat">HTTP • الأشهر في ليبيا</div><div class="stars">★★★★★</div><div class="ad-text">📡 البرنامج اللي الكل يعرفه<br>كونفيجات يومية، وسرعة ثابتة</div><div class="features">✅ كونفيجات .hc يومية<br>✅ يشتغل على مدار وليبيانا<br>✅ تحديث تلقائي للكونفيج</div><a class="download-btn" href="رابط-HTTP-CUSTOM-هنا">تحميل HTTP CUSTOM 👉</a></div>
-<div class="card c5"><div class="app-icon">💉</div><div class="app-name">HTTP INJECTOR</div><div class="app-cat">Injector • الأسطورة</div><div class="stars">★★★★★</div><div class="ad-text">💉 الأسطورة القديم والجديد<br>أقوى حقن، وأثبت اتصال</div><div class="features">✅ يدعم SSH و Payload<br>✅ سيرفرات خاصة<br>✅ يشتغل حتى على النت الضعيف</div><a class="download-btn" href="رابط-HTTP-INJECTOR-هنا">تحميل HTTP INJECTOR 👉</a></div>
+<div class="card c1"><div class="app-icon"><img src="icons/npv.png" alt="NPV TUNNEL"></div><div class="app-name">NPV TUNNEL</div><div class="app-cat">VPN • الأقوى والأسرع</div><div class="stars">★★★★★</div><div class="ad-text">🔥 رقم 1 في ليبيا<br>انترنت مجاني بسرعة خيالية، وثبات ما يفصلش</div><div class="features">✅ يدعم V2Ray و SSH<br>✅ يشتغل على كل الشبكات<br>✅ سيرفرات سريعة ومحدثة</div><a class="download-btn" href="رابط-NPV-هنا">تحميل NPV TUNNEL 👉</a></div>
+<div class="card c2"><div class="app-icon"><img src="icons/ssh.png" alt="SSH CUSTOM"></div><div class="app-name">SSH CUSTOM</div><div class="app-cat">SSH • سهل وخفيف</div><div class="stars">★★★★★</div><div class="ad-text">⚡ برنامج خفيف وساهل<br>ركب الكونفيج واضغط اتصال، وتم!</div><div class="features">✅ واجهة سهلة للمبتدئين<br>✅ يدعم كونفيجات SSH<br>✅ يشتغل بدون روت</div><a class="download-btn" href="رابط-SSH-CUSTOM-هنا">تحميل SSH CUSTOM 👉</a></div>
+<div class="card c3"><div class="app-icon"><img src="icons/netmod.png" alt="NETMOD"></div><div class="app-name">NETMOD</div><div class="app-cat">NetMod • متعدد البروتوكولات</div><div class="stars">★★★★☆</div><div class="ad-text">🌐 برنامج المحترفين<br>يدعم كل البروتوكولات في مكان واحد</div><div class="features">✅ SSH - V2Ray - Payload<br>✅ تخصيص كامل للاتصال<br>✅ الأفضل للسوشيال واليوتيوب</div><a class="download-btn" href="رابط-NETMOD-هنا">تحميل NETMOD 👉</a></div>
+<div class="card c4"><div class="app-icon"><img src="icons/httpcustom.png" alt="HTTP CUSTOM"></div><div class="app-name">HTTP CUSTOM</div><div class="app-cat">HTTP • الأشهر في ليبيا</div><div class="stars">★★★★★</div><div class="ad-text">📡 البرنامج اللي الكل يعرفه<br>كونفيجات يومية، وسرعة ثابتة</div><div class="features">✅ كونفيجات .hc يومية<br>✅ يشتغل على مدار وليبيانا<br>✅ تحديث تلقائي للكونفيج</div><a class="download-btn" href="رابط-HTTP-CUSTOM-هنا">تحميل HTTP CUSTOM 👉</a></div>
+<div class="card c5"><div class="app-icon"><img src="icons/injector.png" alt="HTTP INJECTOR"></div><div class="app-name">HTTP INJECTOR</div><div class="app-cat">Injector • الأسطورة</div><div class="stars">★★★★★</div><div class="ad-text">💉 الأسطورة القديم والجديد<br>أقوى حقن، وأثبت اتصال</div><div class="features">✅ يدعم SSH و Payload<br>✅ سيرفرات خاصة<br>✅ يشتغل حتى على النت الضعيف</div><a class="download-btn" href="رابط-HTTP-INJECTOR-هنا">تحميل HTTP INJECTOR 👉</a></div>
 </div>
 <div class="hint">⬆️ اسحب الكرت لفوق باش تشوف البرنامج اللي بعده ⬆️</div><div class="counter" id="counter">كرت 1 من 5</div>
 
