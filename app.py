@@ -186,8 +186,8 @@ HOME_HTML = """<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf
 .c4{background:linear-gradient(160deg,#f59e0b,#b45309)}
 .c5{background:linear-gradient(160deg,#10b981,#065f46)}
 .dots{display:flex;justify-content:center;gap:7px;margin:14px 0 6px}
-.dot{width:10px;height:10px;border-radius:99px;background:transparent;border:1.5px solid #10b981;transition:all 0.35s;cursor:pointer;box-sizing:border-box}
-.dot.active{width:28px;background:#10b981;box-shadow:0 0 14px rgba(16,185,129,0.8)}
+.dot{width:10px;height:10px;border-radius:99px;background:transparent;border:1.5px solid #10b981;transition:all 0.25s;cursor:pointer;box-sizing:border-box;flex-shrink:0}
+.dot.active{width:10px;height:10px;background:#10b981;transform:scale(1.3);box-shadow:0 0 14px rgba(16,185,129,0.8)}
 .counter{text-align:center;font-size:12px;color:#888;margin-bottom:5px}
 </style></head><body class="bg-[#050507] text-white min-h-screen"><div class="fixed inset-0 -z-10"><div class="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px]"></div><div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-500/15 rounded-full blur-[120px]"></div></div><div class="max-w-6xl mx-auto p-4 flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center text-black font-black">P</div><span class="font-black">PREMIUM GATE</span></div><div class="text-xs text-gray-500">0x2d44...8400 • SECURE</div></div><div class="max-w-6xl mx-auto px-4 mt-10 grid lg:grid-cols-2 gap-8 items-center"><div style="min-width:0"><div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs text-emerald-300 mb-4"><span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span> النظام شغال - دخول فوري</div>
 
@@ -203,7 +203,7 @@ HOME_HTML = """<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf
 
 <div style="margin-top:20px;margin-bottom:20px" class="flex flex-col gap-3"><button onclick="checkAndGo()" class="w-full bg-white text-black py-4 rounded-2xl font-black text-center text-lg glow hover:scale-[1.02] transition">🚀 إنشاء حساب ودخول فوري</button></div><div class="grid grid-cols-3 gap-3"><div class="glass rounded-2xl p-4 text-center"><p class="text-2xl font-black text-violet-400">2H</p><p class="text-[11px] text-gray-400">مجانا</p></div><div class="glass rounded-2xl p-4 text-center"><p class="text-2xl font-black text-emerald-400">1$</p><p class="text-[11px] text-gray-400">30 يوم</p></div><div class="glass rounded-2xl p-4 text-center"><p class="text-2xl font-black">∞</p><p class="text-[11px] text-gray-400">تحميل</p></div></div></div><div class="bg-[#12121f] rounded-[32px] p-2 border border-white/10 shadow-2xl"><div class="bg-black rounded-[24px] p-6"><div class="flex justify-between mb-6"><span class="text-xs text-gray-500">معاينة حسابك الحقيقي</span><span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span></div><div class="bg-[#12121f] rounded-[20px] p-5 border border-white/5"><div class="flex items-center justify-end gap-2 mb-3"><span>👤</span><span id="previewUid" class="font-bold">--</span></div><p class="text-sm text-right">متبقي: <span id="previewTimer" class="font-bold text-emerald-400">--:--:--</span> : متبقي</p><p class="text-sm text-right">حالة: <span id="previewStatus">active</span> : حالة</p><div class="grid grid-cols-2 gap-3 mt-6"><button onclick="openRealContent()" class="bg-[#8b5cf6] py-3 rounded-xl text-center font-bold text-sm">📁 محتوى</button><button onclick="openRealPay()" class="bg-[#10b981] py-3 rounded-xl text-center font-bold text-sm text-black">💳 دفع</button></div></div></div></div></div><div class="max-w-6xl mx-auto px-4 mt-12 grid md:grid-cols-3 gap-4"><button onclick="checkAndGo()" class="glass rounded-[24px] p-6 hover:border-violet-500/50 hover:scale-[1.02] transition text-right w-full"><div class="w-12 h-12 bg-violet-500/20 rounded-xl flex items-center justify-center text-violet-300 mb-4"><i class="fa-solid fa-bolt"></i></div><h3 class="font-bold">وصول فوري</h3><span class="text-xs text-violet-400 mt-3 block">دخول الآن →</span></button><div onclick="openChat()" class="glass rounded-[24px] p-6 hover:border-yellow-500/50 hover:scale-[1.02] transition text-right cursor-pointer"><div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center text-yellow-300 mb-4"><i class="fa-solid fa-headset"></i></div><h3 class="font-bold">دعم 24/7</h3><p class="text-sm text-gray-400 mt-2">دردشة فورية داخل الموقع</p><span class="text-xs text-yellow-400 mt-3 block">افتح الدردشة →</span></div></div><div id="chatBtn" onclick="openChat()" class="fixed bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center text-black shadow-2xl cursor-pointer z-50 glow"><i class="fa-solid fa-comments text-xl"></i></div><div id="chatBox" class="fixed bottom-24 right-4 w-[360px] max-w-[90vw] bg-[#12121f] border border-white/10 rounded-[20px] shadow-2xl z-50 hidden flex-col overflow-hidden"><div class="bg-[#1e1e35] p-4 flex justify-between items-center"><div><p class="font-bold text-sm">💬 الدعم الفوري</p><p class="text-[11px] text-green-400">● متصل الآن</p></div><button onclick="closeChat()" class="text-gray-400">✕</button></div><div id="chatMsgs" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[320px] text-sm"><div class="bg-white/5 p-3 rounded-xl text-xs text-gray-300">مرحبا! 👋 انا الدعم، كيف نساعدك؟</div></div><div class="p-3 bg-black/30 flex gap-2"><input id="chatInput" placeholder="اكتب رسالتك..." class="flex-1 bg-[#0a0a12] border border-white/10 rounded-xl px-3 py-2.5 text-sm outline-none"><button onclick="sendMsg()" class="bg-white text-black px-4 rounded-xl font-bold text-sm">ارسال</button></div></div><script>
 let SUPPORT_UID = localStorage.getItem('support_uid') || "guest_"+Math.floor(Math.random()*99999);localStorage.setItem('support_uid', SUPPORT_UID);let chatInterval = null;function goUid(){let v=document.getElementById('uidInput').value.trim(); if(!v){document.getElementById('uidInput').focus();return;} location.href='/view/'+v;}function openChat(){ document.getElementById('chatBox').classList.remove('hidden'); document.getElementById('chatBox').classList.add('flex'); loadMsgs(); if(chatInterval) clearInterval(chatInterval); chatInterval = setInterval(loadMsgs, 2000); }function closeChat(){ document.getElementById('chatBox').classList.add('hidden'); document.getElementById('chatBox').classList.remove('flex'); if(chatInterval) clearInterval(chatInterval); }async function loadMsgs(){ try{let r=await fetch('/api/support/get?user_id='+SUPPORT_UID).then(x=>x.json()); let box=document.getElementById('chatMsgs'); let h='<div class="bg-white/5 p-3 rounded-xl text-xs text-gray-300">مرحبا! 👋 انا الدعم، كيف نساعدك؟</div>'; r.forEach(m=>{if(m.sender==='user') h+='<div class="bg-white text-black p-3 rounded-2xl ml-10 rounded-br-sm">'+m.message+'</div>'; else h+='<div class="bg-[#1e1e35] p-3 rounded-2xl mr-10 rounded-bl-sm border border-white/10">'+m.message+'</div>';}); box.innerHTML=h; box.scrollTop=box.scrollHeight;}catch(e){}}async function sendMsg(){ let inp=document.getElementById('chatInput'); let txt=inp.value.trim(); if(!txt) return; await fetch('/api/support/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:SUPPORT_UID,message:txt,sender:'user'})}); inp.value=''; loadMsgs(); }function openRealContent(){ let id=localStorage.getItem('my_user_id'); if(id) location.href='/content/'+id; else alert('ما عندكش حساب، دير انشاء اول'); }function openRealPay(){ let id=localStorage.getItem('my_user_id'); if(id) location.href='/pay/'+id; else alert('ما عندكش حساب، دير انشاء اول'); }async function loadPreview(){let myId=localStorage.getItem('my_user_id');let uidEl=document.getElementById('previewUid');let timerEl=document.getElementById('previewTimer');let statusEl=document.getElementById('previewStatus');if(!myId){uidEl.innerText="ما عندكش حساب";timerEl.innerText="0:00:00";return;}uidEl.innerText=myId;try{let c=await fetch('/check?user_id='+myId).then(r=>r.json());statusEl.innerText=c.status;let rem=c.hours||"0:00:00";timerEl.innerText=rem;let parts=rem.split(':');let sec=0;if(parts.length>=2){if(parts.length===3) sec=parseInt(parts[0])*3600+parseInt(parts[1])*60+parseInt(parts[2]); else sec=parseInt(parts[0])*60+parseInt(parts[1]);}setInterval(function(){if(sec<=0) return; sec--; let h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60; timerEl.innerText=h+":"+String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');},1000);}catch(e){timerEl.innerText="خطأ";}}loadPreview();async function getFingerprint(){let s=navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone+'|'+navigator.language;let hash=0; for(let i=0;i<s.length;i++){hash=((hash<<5)-hash)+s.charCodeAt(i); hash|=0;}return 'fp_'+Math.abs(hash);}async function checkAndGo(){let fp=await getFingerprint();localStorage.setItem('my_fp',fp);let oldUid=localStorage.getItem('my_user_id')||'';location.href='/go?fp='+encodeURIComponent(fp)+'&uid='+encodeURIComponent(oldUid);}
-// ===== تمرير تلقائي + نقاط - بدون ما يرجع الصفحة لفوق =====
+// ===== تمرير تلقائي + نقاط دائرية - رجوع مباشر =====
 const stack=document.getElementById('stack');
 const cards=stack.querySelectorAll('.card');
 const dotsBox=document.getElementById('dots');
@@ -211,29 +211,34 @@ let idx=0;
 let autoTimer=null;
 let resumeTimer=null;
 let userHolding=false;
+let autoScrolling=false;
 const isRTL=getComputedStyle(stack).direction==='rtl';
 cards.forEach((_,i)=>{
   const d=document.createElement('div');
   d.className='dot'+(i===0?' active':'');
-  d.onclick=()=>{idx=i;goToCard(i);updateDots();pauseAuto();};
+  d.onclick=()=>{idx=i;goToCard(i,false);updateDots();pauseAuto();};
   dotsBox.appendChild(d);
 });
 const dots=dotsBox.querySelectorAll('.dot');
 function updateDots(){dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
-function goToCard(i){
+function goToCard(i,instant){
+  autoScrolling=true;
   const card=cards[i];
   const r=card.getBoundingClientRect();
   const sr=stack.getBoundingClientRect();
   const delta=isRTL ? (r.right - sr.right) : (r.left - sr.left);
-  stack.scrollBy({left:delta,behavior:'smooth'});
+  stack.scrollBy({left:delta,behavior:instant?'auto':'smooth'});
   updateDots();
+  setTimeout(()=>{autoScrolling=false;},instant?80:600);
 }
 function startAuto(){
   if(autoTimer) return;
   autoTimer=setInterval(()=>{
     if(userHolding) return;
-    idx=(idx+1)%cards.length;
-    goToCard(idx);
+    const next=(idx+1)%cards.length;
+    const isWrap=next===0;
+    idx=next;
+    goToCard(idx,isWrap);
   },2500);
 }
 function pauseAuto(){
@@ -243,6 +248,7 @@ function pauseAuto(){
   resumeTimer=setTimeout(()=>{userHolding=false;startAuto();},4000);
 }
 stack.addEventListener('scroll',()=>{
+  if(autoScrolling) return;
   let best=0,bestDist=99999;
   const sr=stack.getBoundingClientRect();
   cards.forEach((c,i)=>{
